@@ -22,29 +22,16 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" as="style" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" />
 
-    <!-- Critical inline CSS: match launch background to app -->
     <style>
       html, body, #root {
         margin: 0; padding: 0; width: 100%; height: 100%;
         background: hsl(210, 100%, 56%);
         overflow: hidden;
       }
-      /* Splash overlay shown until app mounts */
-      #splash {
-        position: fixed; inset: 0; z-index: 9999;
-        background: hsl(210, 100%, 56%);
-        display: flex; align-items: center; justify-content: center;
-        transition: opacity 0.3s ease-out;
-      }
-      #splash.hide { opacity: 0; pointer-events: none; }
-      #splash .emoji { font-size: 4rem; animation: pulse 1s infinite; }
-      @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
     </style>
   </head>
 
   <body>
-    <!-- Splash screen: same color as app, hidden once React mounts -->
-    <div id="splash"><span class="emoji">✖️</span></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
