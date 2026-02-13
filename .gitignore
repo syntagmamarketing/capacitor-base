@@ -1,4 +1,9 @@
 node_modules
 dist
-.android
 .DS_Store
+
+# Android build/cache
+android/.gradle
+android/build
+android/app/build
+android/.idea
