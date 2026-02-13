@@ -75,6 +75,7 @@ export default function StartScreen({ onStart }: StartScreenProps) {
         >
           {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
         </button>
+        <span className="text-foreground/40 text-xs">v2.1</span>
       </div>
     </div>
   );
