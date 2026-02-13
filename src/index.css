@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font loaded via index.html preload */
+
+@layer base {
+  :root {
+    --background: 210 100% 56%;
+    --foreground: 0 0% 100%;
+
+    --card: 210 100% 62%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 45 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 70% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 60% 45%;
+    --muted-foreground: 210 30% 85%;
+
+    --accent: 145 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 80% 70%;
+    --input: 210 80% 70%;
+    --ring: 45 100% 55%;
+
+    --radius: 1rem;
+
+    /* Game-specific tokens */
+    --game-red: 0 80% 55%;
+    --game-green: 145 70% 45%;
+    --game-blue: 220 80% 55%;
+    --game-orange: 30 95% 55%;
+    --game-purple: 280 65% 55%;
+    --game-yellow: 45 100% 55%;
+    --game-pink: 330 80% 60%;
+    --game-cyan: 185 80% 50%;
+
+    --game-bg-top: 210 100% 60%;
+    --game-bg-bottom: 25 90% 60%;
+    --game-divider: 45 100% 55%;
+    --game-timer: 0 85% 55%;
+    --game-score: 45 100% 55%;
+
+    --game-btn-shadow: 0 4px 0 0;
+    --game-text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Fredoka', sans-serif;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  .text-game-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.15);
+  }
+
+  .text-game-shadow-lg {
+    text-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 6px 12px rgba(0,0,0,0.2);
+  }
+
+  .game-btn-press {
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+
+  .game-btn-press:active {
+    transform: translateY(3px);
+    box-shadow: none !important;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 1s ease-in-out infinite;
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-pop {
+    animation: pop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
